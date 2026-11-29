@@ -1,10 +1,11 @@
 import pygame
 import time
 import math
-import Tower
-import Weapon  
+from Tower import Tower
+from Weapon import Weapon
 from utiles import pixel_collision
 class TestTower(Tower):
+    
     def __init__(self, x, y, health, image, level, enemies):
         super.__init__(health, image, level, x, y)
         self.weapon = Weapon(x, y, 5, 1)

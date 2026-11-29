@@ -10,7 +10,6 @@ class Tower:
 
     def __init__(self, health, image, level, x, y):
         self.health = health
-        self.level = level
         self.x = x
         self.y = y
         self.angle = 0
@@ -53,8 +52,6 @@ class Tower:
         else:
             self.angle += min(self.rotation_vel, abs(angle_difference))        
 
-    def upgrade_status(self):
-        self.level += 1
 
     def range_circle(self, win, radius):
         self.rangecircle = pygame.draw.circle(win, WHITE, (self.x, self.y), radius)
