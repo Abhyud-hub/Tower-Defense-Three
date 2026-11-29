@@ -16,7 +16,7 @@ WIN = pygame.display.set_mode((WIDTH, HEIGHT))
 
 def draw():
     WIN.fill(BG)
-    tower = Tower(100, 1, 300, 300, 0)
+    tower = Tower(100, 1, 300, 300, 0, 0, 0, 0, 0)
     tower.draw(WIN)
     tower.draw_range_circle(WIN, 30)
     pygame.display.update()

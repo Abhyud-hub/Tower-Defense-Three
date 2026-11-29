@@ -1,6 +1,6 @@
 import pygame
 
-
+TEST_TOWER = pygame.draw.rect()
 pygame.init()
 WHITE = (255, 255, 255)
 
@@ -21,8 +21,8 @@ def blit_text_center(win, text, font, color):
 
 def pixel_collision(a, b):
     # Match the rotation and centered positioning used by blit_rotate_center
-    image_a = pygame.transform.rotate(a.image, a.heading)
-    image_b = pygame.transform.rotate(b.image, b.heading)
+    image_a = pygame.transform.rotate(a.image, a.angle)
+    image_b = pygame.transform.rotate(b.image, b.angle)
 
     original_rect_a = a.image.get_rect(topleft=(a.x, a.y))
     original_rect_b = b.image.get_rect(topleft=(b.x, b.y))

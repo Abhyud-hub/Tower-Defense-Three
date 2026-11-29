@@ -3,13 +3,14 @@ import math
 
 
 class Enemy:
-    def __init__(self, type, image, health, x, y):
+    def __init__(self, type, image, health, x, y, vel):
         self.health = health
         self.image = image
         self.type = type
         self.heading = 0
         self.x = x
         self.y =y
+        self.vel = vel
 
 
     def turn_to(self, obj):# same
@@ -40,6 +41,8 @@ class Enemy:
         horizontal = math.sin(radians) * self.vel
         self.x -= horizontal
         self.y -= vertical
+
+    
 
     def draw(self, win):
         blit_rotate_center(win, self.image, (self.x, self.y), self.heading)

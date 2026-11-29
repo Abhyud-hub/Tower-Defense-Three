@@ -1,6 +1,7 @@
 import math
 import pygame
 import random
+import time
 from utiles import pixel_collision, blit_text_center, blit_rotate_center, blit_text_center, WHITE
 
 
@@ -12,18 +13,26 @@ class Tower:
         self.level = level
         self.x = x
         self.y = y
-        self.heading = 0
+        self.angle = 0
         self.image = image
         self.rangecircle = None
+  
 
     def circle_collision(self, obj):
-        pixel_collision(self, obj)
+        pixel_collision(self.rangecircle, obj)
+
+
+
+               
+            
+        
 
     def draw(self, win):
-        blit_rotate_center(win, self.image, (self.x, self.y), self.heading)
-
+        blit_rotate_center(win, self.image, (self.x, self.y), self.angle)
+    
+    
     def turn_to(self, object):
-        target_x, target_y = obj.x, obj.y#still pending
+        target_x, target_y = object.x, object.y
         x_diff = target_x - self.x
         y_diff = target_y - self.y
 
