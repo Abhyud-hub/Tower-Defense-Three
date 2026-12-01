@@ -14,6 +14,7 @@ class Tower:
         self.y = y
         self.angle = 0
         self.image = image
+        self.total_weapons = []
         self.rangecircle = None
   
 

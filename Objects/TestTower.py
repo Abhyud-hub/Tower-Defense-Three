@@ -9,7 +9,6 @@ class TestTower(Tower):
     def __init__(self, x, y, health, image, level, enemies):
         super.__init__(health, image, level, x, y)
         self.weapon = Weapon(x, y, 5, 1)
-        self.total_weapons = []
         self.enemies = enemies
 
     def attack_once_in_circle(self):
@@ -21,7 +20,7 @@ class TestTower(Tower):
                     weapon.angle = self.angle
                     weapon.move_straight()
                     if pixel_collision(weapon, enemy):
-                        weapon.delete()
+                        self.total_weapons.remove(weapon)
 
 
 
