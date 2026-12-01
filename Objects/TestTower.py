@@ -12,12 +12,16 @@ class TestTower(Tower):
         self.total_weapons = []
         self.enemies = enemies
 
-    def attack(self):
+    def attack_once_in_circle(self):
         for enemy in self.enemies:
             if self.circle_collision(enemy):
                 self.turn_to(enemy)
-                self.weapon.angle = self.angle
-                self.weapon.move_straight()
+                self.total_weapons.append(self.weapon)
+                for weapon in self.total_weapons:
+                    weapon.angle = self.angle
+                    weapon.move_straight()
+                    if pixel_collision(weapon, enemy):
+                        weapon.delete()
 
 
 
